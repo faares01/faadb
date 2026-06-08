@@ -1120,6 +1120,202 @@ button{cursor:pointer;border:0}
 }
 
 </style>
+<style>
+
+/* LOCKED MODE — hide viewing capability until secret session unlock */
+body:not(.watchUnlocked) #watchBtn,
+body:not(.watchUnlocked) #nextBtn,
+body:not(.watchUnlocked) #playerNextBtn,
+body:not(.watchUnlocked) #changeEpisodeBtn,
+body:not(.watchUnlocked) #restartBtn,
+body:not(.watchUnlocked) #closePlayer,
+body:not(.watchUnlocked) #continueSection,
+body:not(.watchUnlocked) .player,
+body:not(.watchUnlocked) .playerShell{
+  display:none !important;
+}
+
+body:not(.watchUnlocked) #heroWatch::before{
+  content:"";
+}
+
+body:not(.watchUnlocked) #heroWatch{
+  background:rgba(255,255,255,.18) !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+}
+
+.unlockModal{
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(14px);
+}
+
+.unlockModal.hidden{
+  display:none !important;
+}
+
+.unlockBox{
+  width:min(420px,100%);
+  border-radius:28px;
+  padding:28px 24px 24px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(229,9,20,.25),transparent 42%),
+    rgba(18,18,22,.96);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 30px 90px rgba(0,0,0,.62);
+  text-align:center;
+  color:#fff;
+  animation:unlockPop .34s cubic-bezier(.2,.9,.2,1);
+}
+
+.unlockIcon{
+  width:62px;
+  height:62px;
+  margin:0 auto 14px;
+  display:grid;
+  place-items:center;
+  border-radius:22px;
+  background:linear-gradient(135deg,var(--red),var(--red2));
+  box-shadow:0 0 34px rgba(229,9,20,.35);
+  font-size:28px;
+}
+
+.unlockBox h3{
+  margin:0 0 8px;
+  font-size:28px;
+  letter-spacing:-.04em;
+}
+
+.unlockBox p{
+  margin:0 0 20px;
+  color:#cfcfd8;
+  line-height:1.8;
+}
+
+@keyframes unlockPop{
+  from{opacity:0;transform:translateY(18px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+</style>
+<style>
+
+/* MOBILE HERO SWIPE */
+@media(max-width:620px){
+  .hero{
+    touch-action:pan-y;
+    cursor:grab;
+  }
+
+  .heroArrow{
+    display:none !important;
+  }
+
+  .sliderArrows{
+    display:none !important;
+  }
+}
+
+</style>
+<style>
+
+/* MOBILE SWIPE FEEDBACK ANIMATION */
+@media(max-width:620px){
+  .heroBg{
+    transition:transform .42s cubic-bezier(.2,.9,.2,1), filter .42s ease, opacity .28s ease;
+    will-change:transform,opacity;
+  }
+
+  .heroContent{
+    transition:transform .34s cubic-bezier(.2,.9,.2,1), opacity .28s ease;
+    will-change:transform,opacity;
+  }
+
+  .hero.isDragging .heroBg,
+  .hero.isDragging .heroContent{
+    transition:none !important;
+  }
+
+  .hero.swipeLeft .heroBg{
+    animation:swipeLeftFx .42s cubic-bezier(.2,.9,.2,1);
+  }
+
+  .hero.swipeRight .heroBg{
+    animation:swipeRightFx .42s cubic-bezier(.2,.9,.2,1);
+  }
+
+  .hero.swipeLeft .heroContent{
+    animation:contentSwipeLeft .34s cubic-bezier(.2,.9,.2,1);
+  }
+
+  .hero.swipeRight .heroContent{
+    animation:contentSwipeRight .34s cubic-bezier(.2,.9,.2,1);
+  }
+
+  .swipeHint{
+    position:absolute;
+    z-index:7;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    border-radius:999px;
+    background:rgba(0,0,0,.38);
+    border:1px solid rgba(255,255,255,.12);
+    color:#ddd;
+    font-size:12px;
+    backdrop-filter:blur(10px);
+    opacity:.86;
+    pointer-events:none;
+    animation:hintFloat 2.2s ease-in-out infinite;
+  }
+
+  .swipeHint span{
+    display:inline-flex;
+    animation:hintSwipe 1.4s ease-in-out infinite;
+  }
+
+  @keyframes hintFloat{
+    0%,100%{opacity:.62;transform:translateX(-50%) translateY(0)}
+    50%{opacity:.95;transform:translateX(-50%) translateY(-3px)}
+  }
+
+  @keyframes hintSwipe{
+    0%,100%{transform:translateX(0)}
+    50%{transform:translateX(-6px)}
+  }
+
+  @keyframes swipeLeftFx{
+    0%{transform:scale(1.02) translateX(18px);opacity:.82;filter:saturate(1.25) contrast(1.08)}
+    100%{transform:scale(1.02) translateX(0);opacity:1;filter:saturate(1.08) contrast(1.04)}
+  }
+
+  @keyframes swipeRightFx{
+    0%{transform:scale(1.02) translateX(-18px);opacity:.82;filter:saturate(1.25) contrast(1.08)}
+    100%{transform:scale(1.02) translateX(0);opacity:1;filter:saturate(1.08) contrast(1.04)}
+  }
+
+  @keyframes contentSwipeLeft{
+    0%{transform:translateX(18px);opacity:.35}
+    100%{transform:translateX(0);opacity:1}
+  }
+
+  @keyframes contentSwipeRight{
+    0%{transform:translateX(-18px);opacity:.35}
+    100%{transform:translateX(0);opacity:1}
+  }
+}
+
+</style>
 </head>
 <body>
 
@@ -1161,6 +1357,7 @@ button{cursor:pointer;border:0}
     <button class="heroArrow prev" id="heroPrev" type="button" aria-label="السابق">‹</button>
     <button class="heroArrow next" id="heroNext" type="button" aria-label="التالي">›</button>
     <div class="heroRail" id="heroRail"></div>
+    <div class="swipeHint"><span>↔</span> اسحب يمين أو يسار</div>
     <div class="sliderArrows">
       <button class="slideArrow" id="prevHero" type="button" aria-label="السابق">‹</button>
       <button class="slideArrow" id="nextHero" type="button" aria-label="التالي">›</button>
@@ -1268,6 +1465,16 @@ button{cursor:pointer;border:0}
   </div>
 </section>
 
+
+<div class="unlockModal hidden" id="unlockModal">
+  <div class="unlockBox">
+    <div class="unlockIcon">✦</div>
+    <h3>تم فك المشاهدة</h3>
+    <p>تم تفعيل وضع المشاهدة.</p>
+    <button class="primary red" id="unlockOkBtn" type="button">تمام</button>
+  </div>
+</div>
+
 <section class="player" id="player">
   <div class="playerTop">
     <div class="playerTitle">
@@ -1317,13 +1524,43 @@ const el={
   detailHero:$('detailHero'),detailPoster:$('detailPoster'),detailRating:$('detailRating'),detailTitle:$('detailTitle'),detailMeta:$('detailMeta'),detailPlot:$('detailPlot'),
   quickStats:$('quickStats'),tvControls:$('tvControls'),seasonSelect:$('seasonSelect'),episodeGrid:$('episodeGrid'),seasonHint:$('seasonHint'),
   watch:$('watchBtn'),next:$('nextBtn'),player:$('player'),frame:$('playerFrame'),playerName:$('playerName'),playerMeta:$('playerMeta'),
-  playerNext:$('playerNextBtn'),changeEp:$('changeEpisodeBtn'),playerPicker:$('playerPicker'),playerSeason:$('playerSeasonSelect'),playerEpisodes:$('playerEpisodeGrid'),pickerHint:$('pickerHint'),continueSection:$('continueSection'),continueTitle:$('continueTitle'),continueMeta:$('continueMeta'),continueBtn:$('continueBtn'),clearContinueBtn:$('clearContinueBtn'),watchlistPanel:$('watchlistPanel'),watchlistGrid:$('watchlistGrid'),watchlistEmpty:$('watchlistEmpty'),saveWatchlistBtn:$('saveWatchlistBtn')
+  playerNext:$('playerNextBtn'),changeEp:$('changeEpisodeBtn'),playerPicker:$('playerPicker'),playerSeason:$('playerSeasonSelect'),playerEpisodes:$('playerEpisodeGrid'),pickerHint:$('pickerHint'),continueSection:$('continueSection'),continueTitle:$('continueTitle'),continueMeta:$('continueMeta'),continueBtn:$('continueBtn'),clearContinueBtn:$('clearContinueBtn'),watchlistPanel:$('watchlistPanel'),watchlistGrid:$('watchlistGrid'),watchlistEmpty:$('watchlistEmpty'),saveWatchlistBtn:$('saveWatchlistBtn'),unlockModal:$('unlockModal'),unlockOkBtn:$('unlockOkBtn')
 };
 
 const state={
   mode:'trending',page:0,totalPages:1,items:[],featured:null,featuredIndex:0,slideTimer:null,current:null,
   seasons:[],seasonCache:{},season:1,episode:1,episodeCount:0,lastScroll:0,continueItem:null
 };
+
+const WATCH_UNLOCK_CODE='2009';
+
+function isWatchUnlocked(){
+  return sessionStorage.getItem('faadb_watch_unlocked')==='1';
+}
+
+function applyWatchUnlockState(){
+  const unlocked=isWatchUnlocked();
+  document.body.classList.toggle('watchUnlocked',unlocked);
+  const heroBtn=document.getElementById('heroWatch');
+  if(heroBtn){
+    heroBtn.textContent=unlocked?'▶ شاهد الآن':'عرض التفاصيل';
+  }
+  updateContinueCard?.();
+}
+
+function showUnlockModal(){
+  el.unlockModal?.classList.remove('hidden');
+}
+
+function unlockWatching(){
+  sessionStorage.setItem('faadb_watch_unlocked','1');
+  applyWatchUnlockState();
+  showUnlockModal();
+}
+
+function isUnlockSearch(value){
+  return String(value||'').trim()===WATCH_UNLOCK_CODE;
+}
 
 function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function img(path,size='original'){return path?`${IMG}${size}${path}`:''}
@@ -1647,6 +1884,11 @@ function getSavedProgressForCurrent(){
 
 function updateContinueCard(){
   if(!el.continueSection) return;
+  if(!isWatchUnlocked()){
+    el.continueSection.classList.add('hidden');
+    state.continueItem=null;
+    return;
+  }
   let record=null;
   try{record=JSON.parse(localStorage.getItem('faadb_last_watch')||'null')}catch(e){}
   if(!record || !record.id){
@@ -1773,6 +2015,11 @@ function buildEmbed(restart=false){
   return base+'?'+params.toString();
 }
 async function openPlayer(restart=false){
+  if(!isWatchUnlocked()){
+    if(state.current) return;
+    if(state.featured) return openDetails(sameType(state.featured),state.featured.id);
+    return;
+  }
   if(!state.current&&state.featured){
     await openDetails(sameType(state.featured),state.featured.id);
   }
@@ -1823,8 +2070,20 @@ function backHome(){
   setTimeout(()=>window.scrollTo(0,state.lastScroll||0),0);
 }
 
-$('searchForm').onsubmit=e=>{e.preventDefault();syncSearch(el.query.value.trim());search()};
-$('topSearchForm').onsubmit=e=>{e.preventDefault();syncSearch(el.topQuery.value.trim());search()};
+$('searchForm').onsubmit=e=>{
+  e.preventDefault();
+  const q=el.query.value.trim();
+  if(isUnlockSearch(q)){syncSearch('');unlockWatching();return;}
+  syncSearch(q);
+  search();
+};
+$('topSearchForm').onsubmit=e=>{
+  e.preventDefault();
+  const q=el.topQuery.value.trim();
+  if(isUnlockSearch(q)){syncSearch('');unlockWatching();return;}
+  syncSearch(q);
+  search();
+};
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>loadMode(b.dataset.mode));
 el.more.onclick=()=>state.mode==='search'?search({append:true}):loadMode(state.mode,{append:true});
 $('randomBtn').onclick=()=>{const p=['The Boys','Interstellar','Breaking Bad','Dune','The Last of Us','Inception','Game of Thrones','Dark'];syncSearch(p[Math.floor(Math.random()*p.length)]);search()};
@@ -1848,6 +2107,7 @@ el.query.oninput=()=>{el.topQuery.value=el.query.value};
 el.topQuery.oninput=()=>{el.query.value=el.topQuery.value};
 el.continueBtn.onclick=continueWatching;
 el.clearContinueBtn.onclick=()=>{localStorage.removeItem('faadb_last_watch');updateContinueCard()};
+el.unlockOkBtn.onclick=()=>el.unlockModal.classList.add('hidden');
 el.saveWatchlistBtn.onclick=toggleWatchlist;
 $('watchlistBtn').onclick=openWatchlist;
 $('closeWatchlistBtn').onclick=closeWatchlist;
@@ -1865,6 +2125,7 @@ window.addEventListener('click',e=>{
   if(a){e.preventDefault();e.stopPropagation()}
 },true);
 
+applyWatchUnlockState();
 updateContinueCard();
 renderWatchlist();
 loadMode('trending');
@@ -1993,6 +2254,60 @@ loadMode('trending');
         setTimeout(forceMobileSquarePlayer, 180);
       }
     }, true);
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  let startX=0;
+  let startY=0;
+  let startTime=0;
+  let tracking=false;
+
+  function isMobile(){
+    return window.matchMedia('(max-width: 620px)').matches;
+  }
+
+  function onStart(e){
+    if(!isMobile()) return;
+    const t=e.touches ? e.touches[0] : e;
+    startX=t.clientX;
+    startY=t.clientY;
+    startTime=Date.now();
+    tracking=true;
+  }
+
+  function onEnd(e){
+    if(!tracking || !isMobile()) return;
+    const t=e.changedTouches ? e.changedTouches[0] : e;
+    const dx=t.clientX-startX;
+    const dy=t.clientY-startY;
+    const dt=Date.now()-startTime;
+    tracking=false;
+
+    if(Math.abs(dx)<55) return;
+    if(Math.abs(dx)<Math.abs(dy)*1.25) return;
+    if(dt>900) return;
+
+    if(dx>0){
+      moveHero(-1);
+    }else{
+      moveHero(1);
+    }
+
+    if(typeof restartHeroAuto==='function'){
+      restartHeroAuto();
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded',function(){
+    const hero=document.getElementById('hero');
+    if(!hero) return;
+
+    hero.addEventListener('touchstart',onStart,{passive:true});
+    hero.addEventListener('touchend',onEnd,{passive:true});
   });
 })();
 </script>
