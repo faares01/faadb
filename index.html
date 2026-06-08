@@ -679,6 +679,446 @@ button{cursor:pointer;border:0}
   .continueActions button{flex:1}
   .watchlistHead{align-items:flex-start;flex-direction:column}
 }
+
+/* MOBILE UX FIXES — header reveal + player visibility */
+@media(max-width:620px){
+  body{
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .nav{
+    transform:translateY(-112%);
+    opacity:0;
+    pointer-events:none;
+    transition:transform .38s cubic-bezier(.2,.9,.2,1), opacity .28s ease, background .28s ease;
+  }
+
+  body.mobileNavShow .nav,
+  body.playerOpen .nav,
+  body.detailOpen .nav,
+  body.watchlistOpen .nav{
+    transform:translateY(0);
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .navIn{
+    gap:10px;
+    padding:10px 0;
+  }
+
+  .brandHome.logoOnly img{
+    width:58px !important;
+    height:58px !important;
+  }
+
+  .navLinks{
+    width:100%;
+    display:flex;
+    gap:7px;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:2px;
+    scrollbar-width:none;
+  }
+
+  .navLinks::-webkit-scrollbar{
+    display:none;
+  }
+
+  .navLinks button{
+    min-width:max-content;
+    font-size:12px;
+    padding:9px 11px;
+    background:rgba(255,255,255,.08);
+  }
+
+  .navSearch{
+    order:3;
+    width:100%;
+    height:42px;
+    margin:0;
+    background:rgba(0,0,0,.62);
+  }
+
+  .hero{
+    min-height:86svh;
+  }
+
+  .heroContent{
+    padding:86px 0 74px;
+  }
+
+  .heroTitle{
+    font-size:42px;
+    line-height:.92;
+  }
+
+  .heroDesc{
+    max-height:5.7em;
+    overflow:hidden;
+    font-size:14px;
+    line-height:1.9;
+  }
+
+  .searchBlock{
+    margin-top:-26px;
+  }
+
+  .searchPanel{
+    border-radius:18px;
+    padding:12px;
+  }
+
+  .searchPanel input,
+  .searchPanel select,
+  .searchPanel button{
+    width:100%;
+    min-width:0;
+  }
+
+  .continueSection{
+    margin-top:12px;
+  }
+
+  .section{
+    padding-top:28px;
+  }
+
+  .detailHero{
+    min-height:100svh;
+    overflow:auto;
+  }
+
+  .detailInner{
+    min-height:100svh;
+    padding:82px 0 34px;
+    align-items:end;
+  }
+
+  .detailTitle{
+    font-size:38px;
+    line-height:.96;
+  }
+
+  .detailPlot{
+    max-height:9.5em;
+    overflow:auto;
+    padding-inline-end:4px;
+  }
+
+  .actions{
+    width:100%;
+  }
+
+  .actions button{
+    flex:1 1 100%;
+  }
+
+  .tvControls{
+    padding:14px;
+    border-radius:18px;
+  }
+
+  .epGrid{
+    grid-template-columns:repeat(auto-fill,minmax(58px,1fr));
+  }
+
+  .ep{
+    padding:11px 8px;
+  }
+
+  .player{
+    height:100dvh;
+    min-height:100dvh;
+    overflow:hidden;
+  }
+
+  .player.show{
+    display:flex !important;
+    flex-direction:column;
+  }
+
+  .playerTop{
+    height:auto !important;
+    min-height:0 !important;
+    flex:0 0 auto;
+    padding:10px 12px !important;
+    align-items:flex-start;
+    gap:10px;
+    background:rgba(0,0,0,.94);
+  }
+
+  .playerTitle b{
+    font-size:16px;
+    max-width:calc(100vw - 28px);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+
+  .playerTitle span{
+    font-size:12px;
+  }
+
+  .playerActions{
+    width:100%;
+    display:flex;
+    gap:8px;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding-bottom:2px;
+    scrollbar-width:none;
+  }
+
+  .playerActions::-webkit-scrollbar{
+    display:none;
+  }
+
+  .playerActions button{
+    flex:0 0 auto;
+    padding:10px 12px;
+    border-radius:12px;
+    font-size:12px;
+    white-space:nowrap;
+  }
+
+  .playerFrame{
+    flex:1 1 auto;
+    width:100%;
+    height:auto !important;
+    min-height:0;
+    display:block;
+    background:#000;
+  }
+
+  .playerPicker{
+    top:92px;
+    left:10px;
+    right:10px;
+    width:auto;
+    max-height:calc(100dvh - 110px);
+    border-radius:18px;
+  }
+
+  .pickerEpisodes{
+    grid-template-columns:repeat(auto-fill,minmax(58px,1fr));
+  }
+
+  .pickerEp{
+    padding:11px 8px;
+  }
+
+  .backBtn{
+    top:12px;
+    right:12px;
+    padding:10px 14px;
+    border-radius:14px;
+  }
+}
+
+
+
+/* PLAYER HARD FIX — desktop + mobile */
+.player{
+  position:fixed !important;
+  inset:0 !important;
+  z-index:1000 !important;
+  width:100vw !important;
+  height:100vh !important;
+  min-height:100vh !important;
+  background:#000 !important;
+  overflow:hidden !important;
+}
+
+.player.show{
+  display:flex !important;
+  flex-direction:column !important;
+}
+
+.playerTop{
+  flex:0 0 78px !important;
+  height:78px !important;
+  min-height:78px !important;
+  width:100% !important;
+}
+
+.playerFrame{
+  flex:1 1 auto !important;
+  width:100% !important;
+  height:calc(100vh - 78px) !important;
+  min-height:520px !important;
+  border:0 !important;
+  display:block !important;
+  background:#000 !important;
+}
+
+@media(max-width:620px){
+  .player{
+    height:100dvh !important;
+    min-height:100dvh !important;
+  }
+
+  .player.show{
+    display:flex !important;
+    flex-direction:column !important;
+  }
+
+  .playerTop{
+    flex:0 0 auto !important;
+    height:auto !important;
+    min-height:92px !important;
+    max-height:138px !important;
+    width:100% !important;
+    overflow:hidden !important;
+  }
+
+  .playerFrame{
+    flex:1 1 auto !important;
+    height:calc(100dvh - 118px) !important;
+    min-height:360px !important;
+    width:100% !important;
+    display:block !important;
+  }
+
+  .playerPicker{
+    top:118px !important;
+    max-height:calc(100dvh - 132px) !important;
+  }
+}
+
+@media(max-width:420px){
+  .playerTop{
+    min-height:104px !important;
+    max-height:148px !important;
+  }
+
+  .playerFrame{
+    height:calc(100dvh - 128px) !important;
+    min-height:320px !important;
+  }
+
+  .playerPicker{
+    top:126px !important;
+    max-height:calc(100dvh - 140px) !important;
+  }
+}
+
+</style>
+<style>
+
+/* MOBILE SQUARE PLAYER MODE */
+@media(max-width:620px){
+  .player{
+    display:none !important;
+    place-items:center !important;
+    padding:18px !important;
+    background:radial-gradient(circle at 50% 30%,rgba(229,9,20,.16),transparent 35%),#000 !important;
+    overflow:auto !important;
+  }
+
+  .player.show{
+    display:grid !important;
+    grid-template-rows:auto auto !important;
+    align-content:center !important;
+    justify-items:center !important;
+    gap:12px !important;
+  }
+
+  .playerTop{
+    order:2 !important;
+    width:min(94vw,430px) !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    flex:none !important;
+    padding:12px !important;
+    border-radius:20px !important;
+    background:rgba(16,16,20,.94) !important;
+    border:1px solid rgba(255,255,255,.12) !important;
+    box-shadow:0 18px 45px rgba(0,0,0,.42) !important;
+  }
+
+  .playerTitle{
+    width:100% !important;
+  }
+
+  .playerTitle b{
+    font-size:15px !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+
+  .playerTitle span{
+    font-size:12px !important;
+  }
+
+  .playerActions{
+    width:100% !important;
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+    overflow:visible !important;
+  }
+
+  .playerActions button{
+    width:100% !important;
+    flex:unset !important;
+    padding:10px 9px !important;
+    font-size:12px !important;
+    border-radius:13px !important;
+    white-space:normal !important;
+  }
+
+  .playerFrame{
+    order:1 !important;
+    width:min(94vw,430px) !important;
+    height:min(94vw,430px) !important;
+    min-height:0 !important;
+    max-height:430px !important;
+    aspect-ratio:1/1 !important;
+    flex:none !important;
+    display:block !important;
+    border-radius:22px !important;
+    overflow:hidden !important;
+    background:#000 !important;
+    box-shadow:0 25px 70px rgba(0,0,0,.65) !important;
+    border:1px solid rgba(255,255,255,.12) !important;
+  }
+
+  .playerPicker{
+    top:50% !important;
+    left:50% !important;
+    right:auto !important;
+    transform:translate(-50%,-50%) !important;
+    width:min(92vw,410px) !important;
+    max-height:78dvh !important;
+    z-index:30 !important;
+  }
+}
+
+@media(max-width:380px){
+  .player{
+    padding:12px !important;
+  }
+
+  .playerFrame{
+    width:94vw !important;
+    height:94vw !important;
+    border-radius:18px !important;
+  }
+
+  .playerTop{
+    width:94vw !important;
+    border-radius:18px !important;
+  }
+
+  .playerActions{
+    grid-template-columns:1fr !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1345,12 +1785,15 @@ async function openPlayer(restart=false){
   saveWatchProgress(savedNow?.seconds||0,'opened');
   el.player.classList.add('show');
   document.body.classList.add('lock');
+  document.body.classList.add('playerOpen');
+  setTimeout(()=>{ if(el.frame) el.frame.removeAttribute('style'); }, 50);
 }
 function closePlayer(){
   el.player.classList.remove('show');
   el.playerPicker.classList.remove('show');
   el.frame.src='about:blank';
   document.body.classList.remove('lock');
+  document.body.classList.remove('playerOpen');
 }
 function goHomeTop(){
   closePlayer();
@@ -1426,6 +1869,134 @@ updateContinueCard();
 renderWatchlist();
 loadMode('trending');
 </script>
+
+<script>
+(function(){
+  const mq = window.matchMedia('(max-width: 620px)');
+  let lastY = window.scrollY || 0;
+
+  function updateMobileNav(){
+    if(!mq.matches){
+      document.body.classList.remove('mobileNavShow');
+      return;
+    }
+
+    const y = window.scrollY || 0;
+    const shouldShow = y > 70;
+    document.body.classList.toggle('mobileNavShow', shouldShow);
+    lastY = y;
+  }
+
+  function syncStateClasses(){
+    const player = document.getElementById('player');
+    const detail = document.getElementById('detail');
+    const watchlist = document.getElementById('watchlistPanel');
+
+    document.body.classList.toggle('playerOpen', !!player && player.classList.contains('show'));
+    document.body.classList.toggle('detailOpen', !!detail && !detail.classList.contains('hidden'));
+    document.body.classList.toggle('watchlistOpen', !!watchlist && !watchlist.classList.contains('hidden'));
+  }
+
+  window.addEventListener('scroll', updateMobileNav, {passive:true});
+  window.addEventListener('resize', updateMobileNav);
+
+  const observer = new MutationObserver(function(){
+    syncStateClasses();
+    updateMobileNav();
+  });
+
+  window.addEventListener('DOMContentLoaded', function(){
+    updateMobileNav();
+    syncStateClasses();
+
+    ['player','detail','watchlistPanel'].forEach(function(id){
+      const node = document.getElementById(id);
+      if(node) observer.observe(node,{attributes:true,attributeFilter:['class']});
+    });
+  });
+
+  setTimeout(function(){
+    updateMobileNav();
+    syncStateClasses();
+  }, 500);
+})();
+</script>
+
+
+<script>
+(function(){
+  function fixPlayerSize(){
+    const player = document.getElementById('player');
+    const top = document.querySelector('.playerTop');
+    const frame = document.getElementById('playerFrame');
+    if(!player || !frame || !player.classList.contains('show')) return;
+
+    const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const topH = top ? top.getBoundingClientRect().height : 78;
+    player.style.height = vh + 'px';
+    player.style.minHeight = vh + 'px';
+    frame.style.height = Math.max(260, vh - topH) + 'px';
+    frame.style.minHeight = Math.max(260, vh - topH) + 'px';
+  }
+
+  window.addEventListener('resize', fixPlayerSize);
+  window.addEventListener('orientationchange', function(){ setTimeout(fixPlayerSize, 250); });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', fixPlayerSize);
+  }
+
+  const obs = new MutationObserver(function(){ setTimeout(fixPlayerSize, 60); });
+  window.addEventListener('DOMContentLoaded', function(){
+    const player = document.getElementById('player');
+    if(player) obs.observe(player,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('click', function(e){
+      if(e.target.closest('#watchBtn,#restartBtn,#continueBtn,.pickerEp,#playerNextBtn')){
+        setTimeout(fixPlayerSize, 150);
+      }
+    }, true);
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  function forceMobileSquarePlayer(){
+    if(!window.matchMedia('(max-width: 620px)').matches) return;
+    const player = document.getElementById('player');
+    const frame = document.getElementById('playerFrame');
+    if(!player || !frame || !player.classList.contains('show')) return;
+
+    const size = Math.min(window.innerWidth * 0.94, 430);
+    frame.style.width = size + 'px';
+    frame.style.height = size + 'px';
+    frame.style.minHeight = '0px';
+    frame.style.maxHeight = size + 'px';
+    player.style.height = (window.visualViewport ? window.visualViewport.height : window.innerHeight) + 'px';
+    player.style.minHeight = player.style.height;
+  }
+
+  window.addEventListener('resize', forceMobileSquarePlayer);
+  window.addEventListener('orientationchange', function(){ setTimeout(forceMobileSquarePlayer, 250); });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', forceMobileSquarePlayer);
+  }
+
+  window.addEventListener('DOMContentLoaded', function(){
+    const player = document.getElementById('player');
+    if(player){
+      new MutationObserver(function(){ setTimeout(forceMobileSquarePlayer, 80); })
+        .observe(player,{attributes:true,attributeFilter:['class']});
+    }
+    document.addEventListener('click', function(e){
+      if(e.target.closest('#watchBtn,#restartBtn,#continueBtn,#playerNextBtn,.pickerEp')){
+        setTimeout(forceMobileSquarePlayer, 180);
+      }
+    }, true);
+  });
+})();
+</script>
+
 </body>
 </html>
 <style>
